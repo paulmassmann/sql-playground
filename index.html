@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQL Playground</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+<style>
+:root{--ink:#17231f;--muted:#75817d;--line:#e6ebe7;--paper:#f7f9f7;--green:#3478d4;--lime:#d9f36a;--blue:#477be5;--pink:#e88b9d;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px var(--sans);height:100vh;overflow:hidden}.app{height:100vh;display:flex;flex-direction:column}.brand{font-weight:700;font-size:17px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.logo{width:26px;height:26px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:white;font:14px var(--mono)}.nav{display:flex;gap:20px;color:var(--muted);font-size:13px}.nav .active{color:var(--ink);font-weight:600}.topright{margin-left:auto;display:flex;align-items:center;gap:12px}.saved{font-size:12px;color:var(--muted)}button{font:600 12px var(--sans);border:0;cursor:pointer;border-radius:7px}.share{background:var(--ink);color:white;padding:9px 14px}.workspace{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);height:100vh;min-height:0}.side{background:white;border-right:1px solid var(--line);padding:19px 14px;overflow:hidden;min-width:0;display:flex;flex-direction:column}.tablelist>div{min-width:0;width:100%;flex:0 0 auto;position:relative}.tbl{min-height:38px}.upload{position:relative;display:block;clear:both}.sidehead.sidebar-section{margin-top:22px}.sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 5px}.sidehead strong{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#78837e}.iconbtn{background:transparent;color:var(--muted);font-size:18px;padding:2px 6px}.dbbox{border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:19px;background:#fbfcfb}.dbtop{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}.dbicon{color:var(--green)}.dbmeta{color:var(--muted);font-size:11px;margin:5px 0 0 23px}.tablelist{display:grid;gap:8px;flex:1;min-height:0;overflow-y:auto;align-content:start;padding:1px 3px 8px 1px;overscroll-behavior:contain}.tbl{width:100%;display:flex;align-items:center;gap:9px;background:white;padding:11px 10px;color:#35443b;text-align:left;border:1px solid var(--line);border-radius:8px}.tbl:hover,.tbl.selected{background:#f5faf6;color:var(--green);border-color:#cddfd2}.tbl .dots{margin-left:auto;color:#adb7b2}.tbl .chev{margin-left:auto;color:#85918a;transition:transform .18s}.tbl.open .chev{transform:rotate(90deg)}.schema-fields{display:none;padding:3px 4px 8px 12px}.schema-fields.open{display:block}.schema-field{padding:7px 4px;display:flex;align-items:center;gap:7px;font:10px var(--mono);color:#55615b}.schema-field .type{margin-left:auto;color:#9aa39f;font-size:9px}.sidebar-section{margin-top:22px}.upload{margin-top:16px;border:1px dashed #cbd6cf;border-radius:9px;padding:13px 10px;text-align:center;color:#53645a;font-size:12px;line-height:1.55;cursor:pointer}.upload:hover{border-color:var(--green);background:#f1f6ff}.upload b{display:block;color:var(--green);font-size:12px}.hint{margin-top:12px;color:#99a29e;font-size:10px;text-align:center}.main{display:flex;flex-direction:column;min-width:0;min-height:0}.heading{height:65px;display:flex;align-items:center;padding:0 25px;gap:10px}.heading h1{font-size:17px;margin:0;font-weight:600}.tag{border-radius:5px;background:rgba(71,123,229,.12);color:#477be5;padding:4px 7px;font:10px var(--mono)}.heading .right{margin-left:auto;color:var(--muted);font-size:12px}.panes{flex:1;min-height:0;display:block;padding:0 20px 18px}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:0}.schema{display:flex;flex-direction:column}.panelbar{height:42px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:8px;font-size:12px;font-weight:600;flex-shrink:0}.subtle{font-weight:400;color:var(--muted);font-size:11px}.panelbar .spacer{flex:1}.textbtn{background:transparent;color:var(--muted);padding:5px 7px}.canvas{position:relative;overflow:auto;flex:1;background-color:#fff;background-image:radial-gradient(#dfe6e1 .8px,transparent .8px);background-size:18px 18px;padding:20px;display:flex;align-items:flex-start;justify-content:center;gap:46px}.card{width:195px;background:white;border:1px solid #dfe6e1;border-radius:8px;box-shadow:0 5px 15px #17231f0a;z-index:1}.cardhead{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}.cardhead .tableico{color:var(--green)}.rows{padding:4px 0}.col{padding:6px 11px;display:flex;align-items:center;gap:7px;font:10px var(--mono);color:#55615b}.col .type{margin-left:auto;color:#9aa39f;font-size:9px}.key{font-size:9px;font-weight:500;min-width:19px;text-align:center;padding:2px 3px;border-radius:3px}.pk{color:#987218;background:#fff2cf}.fk{color:#4378dc;background:#eaf0ff}.joinline{position:absolute;height:1px;background:#97b9a2;transform-origin:left center;top:104px;left:34%;width:180px}.main{overflow:hidden}.editorarea{height:100%;display:grid;grid-template-rows:minmax(160px,1fr) 8px 46px;gap:0;min-height:0}.editorarea.results-open{grid-template-rows:minmax(160px,1fr) 8px minmax(150px,1fr)}.result-splitter{cursor:ns-resize;touch-action:none;position:relative}.result-splitter:after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:transparent}.result-splitter:hover:after,.result-splitter.dragging:after{background:#9bbce9}.editorarea:not(.results-open) .resultbody{display:none}.editorarea:not(.results-open) .result{border-radius:8px}.editorarea:not(.results-open) .tabs{height:100%;border:0}.editorarea:not(.results-open) .resultmeta{display:none}.editor{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 50px;min-height:0;background:#fbfcfb}.editor .CodeMirror{grid-column:1;grid-row:1}.editor .runbar{grid-column:1 / -1;grid-row:2}.nums{padding:15px 10px;text-align:right;color:#b1bbb5;font:12px/22px var(--mono);user-select:none;white-space:pre}.sql{border:0;resize:none;outline:0;background:transparent;padding:15px 12px;color:#34443b;font:12px/22px var(--mono);tab-size:2;white-space:pre;overflow:auto}.sql::selection{background:#ddecda}.runbar{grid-column:1 / -1;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 12px;gap:10px;background:white}.run{background:var(--green);color:white;padding:9px 22px;min-width:150px;white-space:nowrap;flex-shrink:0}.kbd{font:10px var(--mono);color:#99a29e}.runbar .spacer{flex:1}.result{display:flex;flex-direction:column}.tabs{display:flex;align-items:center;gap:17px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);font-size:12px;flex-shrink:0}.tabactive{font-weight:600;color:var(--green);height:100%;display:flex;align-items:center;border-bottom:2px solid var(--green)}.resultmeta{margin-left:auto;color:var(--muted);font-size:11px}.resultbody{overflow:auto;flex:1}.empty{height:100%;min-height:120px;display:grid;place-content:center;text-align:center;color:#9aa49f;font-size:12px;gap:7px}.empty .glyph{font-size:19px;color:#c3cdc6}.gridtable{border-collapse:collapse;width:100%;font-size:12px}.gridtable th{position:sticky;top:0;background:#fafbfa;color:#74817a;text-align:left;font-size:10px;font-weight:600;letter-spacing:.3px;border-bottom:1px solid var(--line);padding:10px 13px}.gridtable td{padding:9px 13px;border-bottom:1px solid #f0f2f0;color:#3e4b44;font:11px var(--mono)}.gridtable tr:hover td{background:#fafcf9}.toast{position:fixed;bottom:22px;right:24px;padding:10px 15px;background:#1f3028;color:white;border-radius:8px;font-size:12px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.modal{position:fixed;inset:0;background:#14251e55;display:none;place-items:center}.modal.open{display:grid}.dialog{width:min(560px,calc(100vw - 32px));background:white;border-radius:16px;padding:28px;box-shadow:0 20px 60px #10201833}.dialog h2{font-size:21px}.dialog p{max-width:460px;margin:0 0 20px;font-size:13px}.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:132px;padding:20px;border:1px dashed #b9c9bf;border-radius:10px;text-align:center;color:#53645a;font-size:13px;line-height:1.5;cursor:pointer;background:#fbfdfb;transition:background .15s,border-color .15s}.drop:hover{border-color:var(--green);background:#f4faf6}.drop b{display:block;color:var(--green);font-size:13px}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.cancel{padding:10px 15px;background:#f0f3f0;color:#4f5b54}.modal{padding:16px}.dialog h2{margin:0 0 7px;font-size:17px}.dialog p{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.6}.drop{border:1px dashed #cbd6cf;border-radius:9px;padding:24px;text-align:center;color:var(--muted);cursor:pointer}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.cancel{padding:9px 13px;background:#f0f3f0;color:#4f5b54}
+
+/* Sidebar schema cards */
+.tablelist{gap:9px;display:flex;flex-direction:column;flex:1 1 0;flex-basis:0;min-height:0;overflow-y:auto;overflow-x:hidden}.tablelist>div{width:100%;flex:0 0 auto;position:relative;border:1px solid #dfe6e1;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 2px 6px #17231f06}.tbl{min-height:48px;width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left}.tbl:hover,.tbl.selected{background:#f8fbf8;color:var(--ink);border:0}.tbl.open{border-bottom:1px solid var(--line)}.tbl .chev{order:0;margin:0;color:#84938b;font-size:17px;line-height:1}.tbl.open .chev{transform:rotate(90deg)}.table-symbol{color:#38a88c;font-size:17px;line-height:1}.table-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.col-count{margin-left:auto;color:#8a9690;font:10px var(--mono);white-space:nowrap}.schema-fields{padding:5px 12px 9px;display:none}.schema-fields.open{display:block}.schema-field{padding:7px 2px;display:flex;align-items:center;gap:8px;font:11px var(--mono);color:#4b5751}.schema-field .type{margin-left:auto;color:#8b9791;font-size:10px}.schema-field .key{min-width:24px}
+
+.tablelist>.no-tables{height:auto;min-height:0;padding:10px 4px;display:block;text-align:left;color:#c43e49!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+
+/* ===== Dark Mode ===== */
+:root{--ink:#e6edf3;--muted:#8b949e;--line:#30363d;--paper:#0d1117;--green:#58a6ff;--panel:#161b22;--bg2:#0d1117;--run:#238636}
+:root{color-scheme:dark}
+body{background:var(--paper);color:var(--ink)}
+.brand,.tag,.heading h1{font-family:var(--mono)}
+.brand{letter-spacing:-.3px}
+.logo{background:var(--run);color:#fff}
+.side{background:var(--panel);border-right-color:var(--line)}
+.sidehead strong{color:var(--muted);font-family:var(--mono);letter-spacing:.8px}
+.dbbox{background:var(--bg2);border-color:var(--line)}
+.dbicon{color:var(--green)}
+.tablelist>div{background:var(--bg2);border-color:var(--line);box-shadow:none}
+.tbl,.tbl:hover,.tbl.selected{color:var(--ink);background:transparent}
+.tbl:hover{background:#1c2128}
+.tbl.open{border-bottom-color:var(--line)}
+.tbl .chev{color:var(--muted)}
+.table-symbol{color:#3fb950}
+.col-count,.schema-field .type{color:var(--muted)}
+.schema-field{color:#c9d1d9}
+.pk{color:#e3b341;background:rgba(227,179,65,.15)}
+.fk{color:var(--green);background:rgba(88,166,255,.15)}
+.upload{border-color:#3d444d;color:var(--muted)}
+.upload:hover{border-color:var(--green);background:rgba(88,166,255,.08)}
+.upload b{color:var(--green)}
+.hint{color:#6e7681}
+.tag{background:rgba(88,166,255,.15);color:var(--green)}
+.share{background:#21262d;color:var(--ink);border:1px solid var(--line)}
+.share:hover{background:#30363d}
+.panel{background:var(--panel);border-color:var(--line)}
+.panelbar,.tabs,.runbar{border-color:var(--line)}
+.editor,.runbar{background:var(--panel)}
+.runbar{background:var(--panel)}
+.run{background:var(--run);color:#fff;font-family:var(--mono)}
+.run:hover{background:#2ea043}
+.kbd{color:#6e7681}
+.tabactive{color:var(--ink);border-bottom-color:var(--green)}
+.result-splitter:hover:after,.result-splitter.dragging:after{background:var(--green)}
+.empty{color:#6e7681}.empty .glyph{color:#484f58}
+.tablelist>.no-tables{color:#f85149!important}
+.gridtable th{background:#1c2128;color:var(--muted);border-bottom-color:var(--line);font-family:var(--mono)}
+.gridtable td{color:#c9d1d9;border-bottom-color:#21262d}
+.gridtable tr:hover td{background:#1c2128}
+.toast{background:#21262d;color:var(--ink);border:1px solid var(--line)}
+.modal{background:#010409b3}
+.dialog{background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 60px #000a}
+.dialog h2{color:var(--ink)}
+.drop{background:var(--bg2);border-color:#3d444d;color:var(--muted)}
+.drop:hover{border-color:var(--green);background:rgba(88,166,255,.08)}
+.drop b{color:var(--green)!important}
+.cancel{background:#21262d;color:var(--ink)}
+.histbtn{background:#21262d;color:var(--ink);border:1px solid var(--line);padding:8px 12px;font-family:var(--mono);font-size:11px;white-space:nowrap;flex-shrink:0}
+.histbtn:hover:not(:disabled){background:#30363d;border-color:#484f58}
+.histbtn:disabled{opacity:.35;cursor:default}
+/* Trennlinien Seitenleiste */
+.divider{flex:0 0 1px;height:1px;background:var(--line);margin:18px -14px}
+.dbbox{margin-bottom:0}
+.sidehead.sidebar-section{margin-top:0}
+.side .upload{margin-top:0}
+.side .tablelist{padding-bottom:0}
+.table-symbol.rel{color:#d2a8ff}
+/* Tabellendaten-Ansicht */
+.viewtabs{display:flex;gap:2px;margin-left:14px;padding:2px;background:var(--bg2);border:1px solid var(--line);border-radius:8px}
+.vtab{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--muted);padding:6px 12px;border-radius:6px;font:500 12px var(--sans)}
+.vtab:hover{color:var(--ink)}
+.vtab.active{background:#21262d;color:var(--ink)}
+.panes.show-data .editorarea{display:none}
+.dataview{display:none;height:100%}
+.panes.show-data .dataview{display:block}
+.dataPanel{height:100%;display:flex;flex-direction:column}
+.chips{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;border-bottom:1px solid var(--line);flex-shrink:0}
+.chip{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;background:transparent;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font:500 11px var(--mono)}
+.chip:hover{color:var(--ink);border-color:#484f58}
+.chip.active{background:rgba(88,166,255,.15);color:var(--green);border-color:rgba(88,166,255,.45)}
+.chip.rel .ico{color:#d2a8ff}
+.chipcount{color:#6e7681;font-size:10px}
+.chip.active .chipcount{color:inherit;opacity:.7}
+.databar{height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);flex-shrink:0;font-size:12px}
+.databar strong{font:600 13px var(--mono)}
+.databar .spacer{flex:1}
+.pager{display:flex;align-items:center;gap:8px;font:11px var(--mono);color:var(--muted)}
+.histbtn.sm{padding:6px 9px}
+.databody{overflow:auto;flex:1;min-height:0}
+.gridtable th[data-col]{cursor:pointer;user-select:none;white-space:nowrap}
+.gridtable th[data-col]:hover{color:var(--ink)}
+.gridtable th .th{display:inline-flex;align-items:center;gap:5px}
+.hk{display:inline-flex}.hk.pk{color:#e3b341}.hk.fk{color:var(--green)}
+.gridtable .rownum{color:#6e7681;text-align:right;width:1%;padding-right:8px}
+.gridtable td{white-space:nowrap}
+.nullv{color:#6e7681;font-style:italic}
+/* Beziehungen-Ansicht */
+.relview{display:none;height:100%}
+.panes.show-rel .editorarea{display:none}
+.panes.show-rel .relview{display:block}
+.relbody{overflow:auto;flex:1;min-height:0;padding:16px 18px}
+.relrow{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px 14px;margin-bottom:12px}
+.relkind{display:inline-block;margin-bottom:12px;font:700 13px var(--mono);padding:4px 11px;border-radius:6px}
+.k-11{background:rgba(227,179,65,.15);color:#e3b341}
+.k-1n,.k-n1{background:rgba(88,166,255,.15);color:var(--green)}
+.k-nm{background:rgba(210,168,255,.15);color:#d2a8ff}
+.reldiagram{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:2px 0}
+.rbox{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:120px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-align:left}
+.rbox:hover{border-color:#484f58}
+.rbox.current{border-color:rgba(88,166,255,.5);cursor:default}
+.rname{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--mono)}
+.rname .ico{color:#3fb950}
+.rbox.junction .rname .ico{color:#d2a8ff}
+.rcol{display:inline-flex;align-items:center;gap:4px;font:11px var(--mono);color:var(--muted)}
+.rcard{flex-shrink:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#21262d;color:var(--ink);font:600 11px var(--mono)}
+.rline{flex:1 1 50px;min-width:36px;height:2px;background:#484f58}
+/* Icons */
+.ico{display:block;flex-shrink:0}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center}
+.run,.share,.histbtn{display:inline-flex;align-items:center;justify-content:center}
+.run{gap:8px}.share{gap:7px}.histbtn{gap:6px}
+.upload b{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:2px}
+.tbl .chev,.table-symbol{display:flex;align-items:center}
+.glyph{display:flex;justify-content:center}
+.empty .glyph.ok{color:#3fb950}
+/* Schlüssel-Badges */
+.key{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:38px;padding:2px 5px;font-size:9px;font-weight:600;letter-spacing:.3px}
+.schema-field .key{min-width:38px}
+.keyspace{display:inline-block;width:38px;flex-shrink:0}
+/* Fehlermarkierung */
+.sql-error{text-decoration:underline wavy #f85149;text-decoration-skip-ink:none;text-underline-offset:3px;background:rgba(248,81,73,.14);border-radius:2px}
+.sql-error-line{background:rgba(248,81,73,.07)}
+.empty.errmsg,.empty.errmsg .glyph{color:#f85149}
+.errmsg span{max-width:90%}
+.errloc{font:11px var(--mono);color:var(--muted)}
+/* CodeMirror */
+.editor .CodeMirror,.cm-s-material-darker.CodeMirror{background:var(--panel);color:#c9d1d9;font:13px/1.65 var(--mono)}
+.cm-s-material-darker .CodeMirror-gutters{background:var(--panel);border-right:1px solid var(--line)}
+.cm-s-material-darker .CodeMirror-linenumber{color:#484f58}
+.cm-s-material-darker .CodeMirror-cursor{border-left:2px solid var(--green)}
+.cm-s-material-darker .CodeMirror-activeline-background,.cm-s-material-darker .CodeMirror-selected{background:#264f7855}
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected{background:#264f78aa}
+.cm-s-material-darker .cm-keyword{color:#ff7b72}
+.cm-s-material-darker .cm-string,.cm-s-material-darker .cm-string-2{color:#a5d6ff}
+.cm-s-material-darker .cm-number{color:#79c0ff}
+.cm-s-material-darker .cm-comment{color:#8b949e}
+.cm-s-material-darker .cm-atom,.cm-s-material-darker .cm-builtin{color:#d2a8ff}
+.cm-s-material-darker .cm-variable,.cm-s-material-darker .cm-variable-2{color:#c9d1d9}
+.cm-s-material-darker .cm-operator,.cm-s-material-darker .cm-punctuation{color:#8b949e}
+.cm-s-material-darker .CodeMirror-matchingbracket{color:#fff!important;background:#3fb95044;border-bottom:1px solid #3fb950}
+</style></head><body><div class="app"><div class="workspace"><aside class="side"><div class="sidehead"><strong>Database</strong></div><div class="dbbox"><div class="dbtop"><span class="dbicon" data-icon="db"></span><span id="dbname">sample_company.db</span></div><div class="dbmeta" id="dbmeta">SQLite · 0 tables</div></div><div class="divider"></div><div class="sidehead sidebar-section"><strong>Tabellenschema</strong><span class="subtle" id="tablecount">0</span></div><div class="tablelist" id="tablelist"></div><div class="divider"></div><label class="upload" for="file"><b><i data-icon="upload" data-size="14"></i>Eigene Datenbank öffnen</b>SQLite-Datenbankdatei importieren</label><input id="file" type="file" accept=".db,.sqlite,.sqlite3" hidden><div class="hint">Dateien bleiben auf deinem Gerät</div></aside><main class="main"><div class="heading"><div class="brand"><div class="logo" data-icon="terminal" data-size="15"></div>SQL Playground</div><span class="tag">SQLite</span><div class="viewtabs"><button class="vtab active" data-view="editor"><i data-icon="code" data-size="14"></i>Editor</button><button class="vtab" data-view="data"><i data-icon="table" data-size="14"></i>Tabellendaten</button><button class="vtab" data-view="rel"><i data-icon="share" data-size="14"></i>Beziehungen</button></div><span class="right"></span><button class="share" id="exportBtn"><i data-icon="download" data-size="14"></i>Datenbank exportieren</button></div><div class="panes"><div class="editorarea"><section class="panel editor"><textarea class="sql" id="sql" spellcheck="false" aria-label="SQL query"></textarea><div class="runbar"><button class="run" id="run"><i data-icon="play" data-size="13"></i>Abfrage ausführen</button><span class="kbd">⌘ ↵</span><span class="spacer"></span><button class="histbtn" id="undoBtn" title="Letzte Änderung an der Datenbank rückgängig machen" disabled><i data-icon="undo" data-size="14"></i>Rückgängig</button><button class="histbtn" id="redoBtn" title="Rückgängig gemachte Änderung wiederholen" disabled>Wiederholen<i data-icon="redo" data-size="14"></i></button></div></section><div class="result-splitter" id="splitter" role="separator" aria-label="Resize editor and results" aria-orientation="horizontal" tabindex="0"></div><section class="panel result"><div class="tabs"><span class="tabactive">Ergebnisse</span><span class="resultmeta" id="resultmeta">Ready to run</span></div><div class="resultbody" id="resultbody"><div class="empty"><span class="glyph"><i data-icon="table" data-size="28"></i></span>Run a query to see your results here</div></div></section></div><div class="dataview"><section class="panel dataPanel"><div class="chips" id="datachips"></div><div class="databar"><strong id="datatitle"></strong><span class="subtle" id="datameta"></span><span class="spacer"></span><button class="histbtn sm" id="dataToEditor" title="SELECT-Abfrage für diese Tabelle im Editor öffnen"><i data-icon="code" data-size="14"></i>Im Editor öffnen</button><div class="pager"><button class="histbtn sm" id="prevPage" aria-label="Vorherige Seite"><i data-icon="chevronL" data-size="14"></i></button><span id="pageinfo"></span><button class="histbtn sm" id="nextPage" aria-label="Nächste Seite"><i data-icon="chevron" data-size="14"></i></button></div></div><div class="databody" id="databody"></div></section></div><div class="relview"><section class="panel dataPanel"><div class="chips" id="relchips"></div><div class="relbody" id="relbody"></div></section></div></div></main></div></div><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="dialog"><h2>Import a database</h2><p>Open a SQLite database file. It can contain multiple tables and relationships. Everything is processed locally in your browser.</p><label class="drop" for="file">Drop a .db, .sqlite, or .sqlite3 file here<br><b style="color:#26765b">or browse files</b></label><div class="dialogfoot"><button class="cancel" id="closemodal">Cancel</button></div></div></div>
+<script>
+const ICONS={
+terminal:'<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+chevron:'<path d="m9 18 6-6-6-6"/>',
+play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+key:'<path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+chevronL:'<path d="m15 18-6-6 6-6"/>',
+arrowUp:'<path d="m5 12 7-7 7 7M12 19V5"/>',
+arrowDown:'<path d="M12 5v14m7-7-7 7-7-7"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'
+};
+function icon(n,size=16){return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
+function paintIcons(){document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon,+el.dataset.size||16)})}
+let SQL,db,editor,dbLabel='Neue Datenbank';const $=s=>document.querySelector(s);const query=()=>editor?editor.getValue():$('#sql').value;const setQuery=v=>{if(editor)editor.setValue(v);else $('#sql').value=v};const defaultSql='';
+async function loadSqlEngine(){if(window.initSqlJs)return window.initSqlJs;for(const src of ['https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js','https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js']){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});if(window.initSqlJs)return window.initSqlJs}catch(e){}}throw new Error('SQLite engine unavailable')}
+async function init(){try{const initEngine=await loadSqlEngine();SQL=await initEngine({locateFile:f=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f});resetDb();setQuery(defaultSql)}catch(e){toast('SQL-Engine konnte nicht geladen werden. Bitte Internetverbindung prüfen.')}}
+function resetDb(){db=new SQL.Database();dbLabel='Neue Datenbank';refresh();initHistory('Start')}
+/* ===== Tabellendaten-Ansicht ===== */
+const PAGE=50;let dv={table:null,page:0,sort:null,dir:'ASC'};
+const qi=n=>'"'+String(n).replace(/"/g,'""')+'"';
+function setView(v){const P=$('.panes');P.classList.toggle('show-data',v==='data');P.classList.toggle('show-rel',v==='rel');document.querySelectorAll('.vtab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='data')renderData();else if(v==='rel')renderRel();else if(editor)setTimeout(()=>editor.refresh(),0)}
+let openT=null;
+const sideBtn=t=>[...document.querySelectorAll('.tbl')].find(b=>b.dataset.table===t);
+function setOpen(t,open){open?openT.add(t):openT.delete(t);const b=sideBtn(t);if(b){b.classList.toggle('open',open);b.parentElement.querySelector('.schema-fields').classList.toggle('open',open)}}
+function scrollSideTo(t){const b=sideBtn(t),box=$('#tablelist');if(!b||!box)return;const w=b.parentElement,cr=box.getBoundingClientRect(),wr=w.getBoundingClientRect();let top=null;if(wr.top<cr.top||wr.height>cr.height)top=box.scrollTop+wr.top-cr.top-4;else if(wr.bottom>cr.bottom)top=box.scrollTop+wr.bottom-cr.bottom+4;if(top!==null)box.scrollTo({top,behavior:'smooth'})}
+function selectTable(t,o={}){if(t!==dv.table){dv.table=t;dv.page=0;dv.sort=null;dv.dir='ASC'}if(o.open)setOpen(t,true);document.querySelectorAll('.tbl').forEach(b=>b.classList.toggle('selected',b.dataset.table===t));if(o.scroll!==false)scrollSideTo(t);if(!o.noRender)renderCurrent()}
+
+function renderData(){
+ const ts=tables();
+ if(!ts.length){dv.table=null;$('#datachips').innerHTML='';$('#datatitle').textContent='';$('#datameta').textContent='';$('#pageinfo').textContent='';$('#prevPage').disabled=$('#nextPage').disabled=$('#dataToEditor').disabled=true;$('#databody').innerHTML=`<div class="empty"><span class="glyph">${icon('table',28)}</span>Noch keine Tabellen vorhanden</div>`;return}
+ $('#dataToEditor').disabled=false;
+ if(!ts.includes(dv.table)){dv.table=ts[0];dv.page=0;dv.sort=null;dv.dir='ASC'}
+ const t=dv.table;
+ $('#datachips').innerHTML=chipsHtml(ts,t);
+ const cols=db.exec(`PRAGMA table_info(${qi(t)})`)[0]?.values||[],fks=db.exec(`PRAGMA foreign_key_list(${qi(t)})`)[0]?.values||[];
+ if(dv.sort&&!cols.some(c=>c[1]===dv.sort)){dv.sort=null;dv.dir='ASC'}
+ const total=db.exec(`SELECT COUNT(*) FROM ${qi(t)}`)[0].values[0][0],pages=Math.max(1,Math.ceil(total/PAGE));
+ if(dv.page>=pages)dv.page=pages-1;
+ const order=dv.sort?` ORDER BY ${qi(dv.sort)} ${dv.dir}`:'',res=db.exec(`SELECT * FROM ${qi(t)}${order} LIMIT ${PAGE} OFFSET ${dv.page*PAGE}`)[0],off=dv.page*PAGE;
+ $('#datatitle').textContent=t;$('#datameta').textContent=`${total} ${total===1?'Datensatz':'Datensätze'} · ${cols.length} Spalten`;
+ $('#pageinfo').textContent=`Seite ${dv.page+1} / ${pages}`;$('#prevPage').disabled=dv.page<=0;$('#nextPage').disabled=dv.page>=pages-1;
+ const head=cols.map(c=>{const isFk=fks.some(f=>f[3]===c[1]),sort=dv.sort===c[1]?icon(dv.dir==='ASC'?'arrowUp':'arrowDown',11):'';return `<th data-col="${esc(c[1])}" title="Zum Sortieren klicken"><span class="th">${c[5]?`<span class="hk pk">${icon('key',11)}</span>`:''}${isFk?`<span class="hk fk">${icon('key',11)}</span>`:''}${esc(c[1])}${sort}</span></th>`}).join('');
+ if(!res){$('#databody').innerHTML=`<table class="gridtable"><thead><tr><th class="rownum">#</th>${head}</tr></thead></table><div class="empty" style="min-height:160px"><span class="glyph">${icon('table',28)}</span>Diese Tabelle ist leer</div>`;return}
+ $('#databody').innerHTML=`<table class="gridtable"><thead><tr><th class="rownum">#</th>${head}</tr></thead><tbody>${res.values.map((row,i)=>`<tr><td class="rownum">${off+i+1}</td>${row.map(v=>`<td>${v===null?'<span class="nullv">NULL</span>':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('#databody').scrollTop=0}
+function chipsHtml(ts,t){return ts.map(n=>{const c=db.exec(`SELECT COUNT(*) FROM ${qi(n)}`)[0].values[0][0],ci=db.exec(`PRAGMA table_info(${qi(n)})`)[0]?.values||[],cf=db.exec(`PRAGMA foreign_key_list(${qi(n)})`)[0]?.values||[],rel=ci.length>=2&&ci.every(x=>cf.some(f=>f[3]===x[1]));return `<button class="chip${n===t?' active':''}${rel?' rel':''}" data-t="${esc(n)}">${icon('table',13)}${esc(n)}<span class="chipcount">${c}</span></button>`}).join('')}
+/* ===== Beziehungen-Ansicht ===== */
+const idn=n=>/^[A-Za-z_]\w*$/.test(n)?n:qi(n);
+function relMeta(ts){const M={};
+ ts.forEach(t=>{const cols=db.exec(`PRAGMA table_info(${qi(t)})`)[0]?.values||[],pk=cols.filter(c=>c[5]>0).sort((a,b)=>a[5]-b[5]).map(c=>c[1]),uniq=new Set();if(pk.length===1)uniq.add(pk[0]);
+  (db.exec(`PRAGMA index_list(${qi(t)})`)[0]?.values||[]).forEach(ix=>{if(ix[2]===1){const inf=db.exec(`PRAGMA index_info(${qi(ix[1])})`)[0]?.values||[];if(inf.length===1)uniq.add(inf[0][2])}});
+  const g={};(db.exec(`PRAGMA foreign_key_list(${qi(t)})`)[0]?.values||[]).forEach(r=>{(g[r[0]]=g[r[0]]||{table:r[2],cols:[]}).cols.push({from:r[3],to:r[4],seq:r[1]})});
+  M[t]={cols,pk,uniq,fks:Object.values(g)}});
+ ts.forEach(t=>{M[t].fks.forEach(f=>f.cols.forEach(c=>{if(!c.to&&M[f.table])c.to=M[f.table].pk[c.seq]||M[f.table].pk[0]}));M[t].rel=M[t].cols.length>=2&&M[t].cols.every(c=>M[t].fks.some(f=>f.cols.some(x=>x.from===c[1])))});
+ return M}
+function relInfo(T,M){const one=(t,f)=>f.cols.length===1&&M[t].uniq.has(f.cols[0].from),out=M[T].fks.filter(f=>M[f.table]).map(f=>({f,one:one(T,f)})),inn=[],nm=[],pairs=[];
+ Object.keys(M).forEach(U=>M[U].fks.forEach((f,i)=>{if(f.table!==T)return;if(M[U].rel)M[U].fks.forEach((g,j)=>{if(j===i||!M[g.table])return;if(g.table===T&&j<i)return;nm.push({via:U,mine:f,other:g})});else inn.push({U,f,one:one(U,f)})}));
+ if(M[T].rel){const fs=M[T].fks.filter(f=>M[f.table]);for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++)pairs.push([fs[i],fs[j]])}
+ return{out,inn,nm,pairs}}
+function colTag(M,t,c){const pk=M[t].pk.includes(c),fk=M[t].fks.some(f=>f.cols.some(x=>x.from===c));return `<span class="rcol">${pk?`<span class="hk pk">${icon('key',11)}</span>`:''}${fk?`<span class="hk fk">${icon('key',11)}</span>`:''}${esc(c)}</span>`}
+function rbox(M,p){return `<button class="rbox${p.cur?' current':''}${p.j?' junction':''}" data-t="${esc(p.t)}"><span class="rname">${icon('table',13)}${esc(p.t)}</span>${p.cols.map(c=>colTag(M,p.t,c)).join('')}</button>`}
+function rrow(M,kind,parts){const pill={'11':'1:1','1n':'1:n','n1':'n:1','nm':'n:m'}[kind];
+ return `<div class="relrow"><span class="relkind k-${kind}">${pill}</span><div class="reldiagram">${parts.map(p=>p.t!==undefined?rbox(M,p):`<span class="rcard">${p.l}</span><span class="rline"></span><span class="rcard">${p.r}</span>`).join('')}</div></div>`}
+function renderRel(){const ts=tables();
+ if(!ts.length){$('#relchips').innerHTML='';$('#relbody').innerHTML=`<div class="empty"><span class="glyph">${icon('table',28)}</span>Noch keine Tabellen vorhanden</div>`;return}
+ if(!ts.includes(dv.table)){dv.table=ts[0];dv.page=0;dv.sort=null;dv.dir='ASC'}
+ const T=dv.table,M=relMeta(ts),R=relInfo(T,M),fr=f=>f.cols.map(c=>c.from),to=f=>f.cols.map(c=>c.to),rows=[];
+ $('#relchips').innerHTML=chipsHtml(ts,T);
+ if(M[T].rel)R.pairs.forEach(([fa,fb])=>rows.push(rrow(M,'nm',[{t:fa.table,cols:to(fa)},{l:'1',r:'n'},{t:T,cols:[...fr(fa),...fr(fb)],cur:1,j:1},{l:'n',r:'1'},{t:fb.table,cols:to(fb)}])));
+ else{
+  R.out.forEach(o=>rows.push(rrow(M,o.one?'11':'n1',[{t:T,cols:fr(o.f),cur:1},{l:o.one?'1':'n',r:'1'},{t:o.f.table,cols:to(o.f)}])));
+  R.inn.forEach(o=>rows.push(rrow(M,o.one?'11':'1n',[{t:T,cols:to(o.f),cur:1},{l:'1',r:o.one?'1':'n'},{t:o.U,cols:fr(o.f)}])));
+  R.nm.forEach(o=>rows.push(rrow(M,'nm',[{t:T,cols:to(o.mine),cur:1},{l:'1',r:'n'},{t:o.via,cols:[...fr(o.mine),...fr(o.other)],j:1},{l:'n',r:'1'},{t:o.other.table,cols:to(o.other)}])))}
+ $('#relbody').innerHTML=rows.length?rows.join(''):`<div class="empty" style="min-height:200px"><span class="glyph">${icon('share',28)}</span>Keine Beziehungen</div>`;
+ $('#relbody').scrollTop=0}
+function renderCurrent(){const P=$('.panes');if(P.classList.contains('show-data'))renderData();else if(P.classList.contains('show-rel'))renderRel()}
+/* ===== Fehlermarkierung im Editor ===== */
+let errMarks=[],errLines=[];
+function clearErrors(){errMarks.forEach(m=>m.clear());errMarks=[];errLines.forEach(l=>editor&&editor.removeLineClass(l,'background','sql-error-line'));errLines=[]}
+function splitStatements(sql){const out=[];let start=0,real=false,i=0;while(i<sql.length){const ch=sql[i],nx=sql[i+1];if(ch==='-'&&nx==='-'){while(i<sql.length&&sql[i]!=='\n')i++;continue}if(ch==='/'&&nx==='*'){const e=sql.indexOf('*/',i+2);i=e<0?sql.length:e+2;continue}if(ch==="'"||ch==='"'||ch==='`'||ch==='['){const close=ch==='['?']':ch;real=true;i++;while(i<sql.length&&sql[i]!==close)i++;i++;continue}if(ch===';'){if(real)out.push({start,end:i+1});start=i+1;real=false;i++;continue}if(!/\s/.test(ch))real=true;i++}if(real)out.push({start,end:sql.length});return out}
+function errorToken(msg){let m;if(m=/^near "(.+)": syntax error/.exec(msg))return{t:m[1],exact:true};if(m=/^unrecognized token: "(.+)"$/.exec(msg))return{t:m[1],exact:true};if(m=/^no such (?:table|column|function|index|view|trigger): (.+)$/.exec(msg))return{t:m[1]};if(m=/^ambiguous column name: (.+)$/.exec(msg))return{t:m[1]};if(m=/^(?:table|index|view) (\S+) already exists$/.exec(msg))return{t:m[1]};if(m=/^table (\S+) has \d+ columns/.exec(msg))return{t:m[1]};return null}
+function locateError(sql,msg){let tmp;try{tmp=new SQL.Database(states[idx].bytes);let found=null;for(const st of splitStatements(sql)){try{tmp.exec(sql.slice(st.start,st.end))}catch(e){if(e.message===msg)found=st;break}}if(!found)found={start:0,end:sql.length};const text=sql.slice(found.start,found.end);let a=-1,b=-1;if(msg==='incomplete input'){const m=/(\w+|\S)\s*$/.exec(text);if(m){a=m.index;b=a+m[1].length}}else{const tk=errorToken(msg);if(tk){const hay=tk.exact?text:text.toLowerCase(),nd=tk.exact?tk.t:tk.t.toLowerCase();let p=-1,first=-1;while((p=hay.indexOf(nd,p+1))>=0){if(first<0)first=p;try{tmp.prepare(text.slice(0,p+nd.length)).free()}catch(e){if(e.message===msg){a=p;break}}}if(a<0)a=first;if(a>=0)b=a+nd.length}}if(a<0){a=text.length-text.trimStart().length;b=text.trimEnd().length}return{from:found.start+a,to:found.start+b}}catch(e){return null}finally{if(tmp)tmp.close()}}
+function markError(msg){clearErrors();if(!editor)return null;try{const loc=locateError(query(),msg);if(!loc)return null;const from=editor.posFromIndex(loc.from),to=editor.posFromIndex(loc.to);errMarks.push(editor.markText(from,to,{className:'sql-error',title:msg}));editor.addLineClass(from.line,'background','sql-error-line');errLines.push(from.line);editor.scrollIntoView({from,to},40);return{line:from.line+1}}catch(e){return null}}
+/* ===== Verlauf (Rückgängig / Wiederholen) ===== */
+const MAX_HISTORY=50;let states=[],idx=0;
+function snap(desc){return{bytes:db.export(),label:dbLabel,desc}}
+function initHistory(desc){states=[snap(desc)];idx=0;updateHist()}
+function sameBytes(a,b){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
+function shortDesc(q){q=q.trim().replace(/\s+/g,' ');return q.length>40?q.slice(0,40)+'…':q}
+function commit(desc,force){const s=snap(desc);if(!force&&s.label===states[idx].label&&sameBytes(s.bytes,states[idx].bytes))return;states=states.slice(0,idx+1);states.push(s);if(states.length>MAX_HISTORY)states.shift();idx=states.length-1;updateHist()}
+function restore(i){const s=states[i];if(db)db.close();db=new SQL.Database(s.bytes);dbLabel=s.label;idx=i;refresh();updateHist()}
+function undo(){if(idx<=0)return;const d=states[idx].desc;restore(idx-1);toast('Rückgängig: '+d)}
+function redo(){if(idx>=states.length-1)return;restore(idx+1);toast('Wiederholt: '+states[idx].desc)}
+function updateHist(){const u=$('#undoBtn'),r=$('#redoBtn');if(!u||!r)return;u.disabled=idx<=0;r.disabled=idx>=states.length-1}
+
+function tables(){return db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")[0]?.values.map(r=>r[0])||[]}
+function keyBadge(c,fks){const fk=fks.find(f=>f[3]===c[1]);return c[5]?`<span class="key pk">${icon('key',10)}PK</span>`:fk?`<span class="key fk">${icon('key',10)}FK</span>`:'<span class="keyspace"></span>'}
+function refresh(){let ts=tables();$('#dbname').textContent=dbLabel;$('#dbmeta').textContent=`SQLite · ${ts.length} tables`;$('#tablecount').textContent=ts.length;
+if(!openT)openT=new Set();openT=new Set([...openT].filter(x=>ts.includes(x)));
+if(!ts.includes(dv.table)){dv.table=ts[0]||null;dv.page=0;dv.sort=null;dv.dir='ASC';if(dv.table)openT.add(dv.table)}
+if(!ts.length)$('#tablelist').innerHTML='<div class="empty no-tables">Noch keine Tabellen. Importiere eine SQLite-Datei.</div>';else $('#tablelist').innerHTML=ts.map(t=>{let cols=db.exec(`PRAGMA table_info("${t}")`)[0]?.values||[],fks=db.exec(`PRAGMA foreign_key_list("${t}")`)[0]?.values||[],rel=cols.length>=2&&cols.every(c=>fks.some(f=>f[3]===c[1])),op=openT.has(t);return `<div><button class="tbl${t===dv.table?' selected':''}${op?' open':''}" data-table="${esc(t)}"${rel?' title="Beziehungstabelle (n:m)"':''}><span class="chev">${icon('chevron',16)}</span><span class="table-symbol${rel?' rel':''}">${icon('table',16)}</span><span class="table-name">${esc(t)}</span><span class="col-count">${cols.length} cols</span></button><div class="schema-fields${op?' open':''}">${cols.map(c=>`<div class="schema-field">${keyBadge(c,fks)}${esc(c[1])}<span class="type">${esc(c[2]||'—')}</span></div>`).join('')}</div></div>`}).join('');
+document.querySelectorAll('.tbl').forEach(b=>b.onclick=()=>{const t=b.dataset.table;setOpen(t,!openT.has(t));selectTable(t,{scroll:false})});
+renderSchema();renderCurrent()}
+function renderSchema(){if(!db||!$('#schema'))return;const ts=tables();let cards=ts.map(t=>{let cols=db.exec(`PRAGMA table_info("${t}")`)[0]?.values||[],fks=db.exec(`PRAGMA foreign_key_list("${t}")`)[0]?.values||[];return `<article class="card"><div class="cardhead"><span class="tableico">▦</span>${t}</div><div class="rows">${cols.map(c=>{let fk=fks.find(f=>f[3]===c[1]);return `<div class="col">${c[5]?'<span class="key pk">PK</span>':fk?'<span class="key fk">FK</span>':'<span style="width:19px"></span>'}${c[1]}<span class="type">${c[2]||'—'}</span></div>`}).join('')}</div></article>`}).join('');$('#schema').innerHTML=cards||'<div class="empty">Keine Tabellen vorhanden</div>'}
+function run(){const q=query();if(!q.trim())return;runQuery();commit(shortDesc(q))}
+function runQuery(){clearErrors();if(query().trim())openResults();try{let res=db.exec(query());if(!res.length){$('#resultbody').innerHTML=`<div class="empty"><span class="glyph ok">${icon('check',28)}</span>Query executed successfully</div>`;$('#resultmeta').textContent='';refresh();return}let r=res[0];$('#resultbody').innerHTML=`<table class="gridtable"><thead><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.map(row=>`<tr>${row.map(v=>`<td>${esc(v===null?'NULL':v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;$('#resultmeta').textContent=`${r.values.length} rows`;refresh()}catch(e){const loc=markError(e.message);$('#resultbody').innerHTML=`<div class="empty errmsg"><span class="glyph">${icon('alert',28)}</span><span>${esc(e.message)}</span>${loc?`<span class="errloc">Zeile ${loc.line}</span>`:''}</div>`;$('#resultmeta').textContent='Query error'}}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2500)}
+const editorArea=$('.editorarea'),splitter=$('#splitter');function openResults(){editorArea.classList.add('results-open');editorArea.style.gridTemplateRows='minmax(160px, 1fr) 8px minmax(150px, 1fr)';}let resizing=false;splitter.onpointerdown=e=>{if(!editorArea.classList.contains('results-open'))return;resizing=true;splitter.classList.add('dragging');splitter.setPointerCapture(e.pointerId)};splitter.onpointermove=e=>{if(!resizing)return;const box=editorArea.getBoundingClientRect(),y=e.clientY-box.top,usable=box.height-8,top=Math.max(160,Math.min(usable-150,y));editorArea.style.gridTemplateRows=`${top}px 8px ${usable-top}px`};splitter.onpointerup=()=>{resizing=false;splitter.classList.remove('dragging')};$('#run').onclick=run;$('#undoBtn').onclick=undo;$('#redoBtn').onclick=redo;$('#sql').onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run()}};$('#closemodal').onclick=()=>$('#modal').classList.remove('open');$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bytes=new Uint8Array(await f.arrayBuffer());if(db)db.close();db=new SQL.Database(bytes);dbLabel=f.name;refresh();commit('Import: '+f.name,true);$('#modal').classList.remove('open');toast('SQLite database loaded')}catch(err){toast('Could not open this SQLite file');}e.target.value=''};editor=CodeMirror.fromTextArea($('#sql'),{mode:'text/x-sql',theme:'material-darker',lineNumbers:true,matchBrackets:true,indentUnit:2,tabSize:2});editor.setSize('100%','100%');editor.on('change',clearErrors);editor.on('keydown',(cm,e)=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();run()}});$('#exportBtn').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([db.export()],{type:'application/x-sqlite3'}));a.download=dbLabel.replace(/\.(db|sqlite3?)$/i,'')+'_export.sqlite';a.click();URL.revokeObjectURL(a.href)};document.querySelectorAll('.vtab').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+const chipClick=e=>{const b=e.target.closest('.chip');if(b)selectTable(b.dataset.t,{open:true})};$('#datachips').onclick=chipClick;$('#relchips').onclick=chipClick;
+$('#relbody').onclick=e=>{const bx=e.target.closest('.rbox');if(bx&&!bx.classList.contains('current'))selectTable(bx.dataset.t,{open:true})};
+$('#databody').onclick=e=>{const th=e.target.closest('th[data-col]');if(!th)return;const c=th.dataset.col;if(dv.sort===c){if(dv.dir==='ASC')dv.dir='DESC';else{dv.sort=null;dv.dir='ASC'}}else{dv.sort=c;dv.dir='ASC'}dv.page=0;renderData()};
+$('#prevPage').onclick=()=>{if(dv.page>0){dv.page--;renderData()}};
+$('#nextPage').onclick=()=>{dv.page++;renderData()};
+$('#dataToEditor').onclick=()=>{if(!dv.table)return;setQuery(`SELECT * FROM ${/^[A-Za-z_]\w*$/.test(dv.table)?dv.table:qi(dv.table)};`);setView('editor');if(editor)editor.focus()};
+paintIcons();init();
+</script></body></html>
